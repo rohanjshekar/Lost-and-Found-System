@@ -1,0 +1,160 @@
+
+<div class="container mt-3">
+  <div class="header">
+    <div class="card-header">
+      <div class="col-12">
+        <h4 class="text-center py-2">Registration</h4>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-5 offset-1" >
+    <div class="card mt-5">
+      <div class="card-header lbl">
+        <div class="">
+          <div class="col-12">
+            <div *ngFor="let lst of station">
+              <h4 class="text-center">{{ lst.name }}</h4>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card-body mt-2">
+        <div class="form-outline">
+          <div class="form-outline">
+            <div >
+             
+
+              <label for="" class="lbl" >Found By</label>
+              <input
+                type="text"
+                id="textbox"
+                class="form-control w-100"
+                [(ngModel)]="model.foundby" 
+              />
+            </div>
+          </div>
+          <div class="form-outline">
+            <div>
+            
+
+              <label for="" class="lbl">Location</label>
+              <input
+                type="text"
+                id="textbox"
+                class="form-control"
+                [(ngModel)]="model.location" 
+              />
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <label for="" class="lbl">Select Date</label>
+                <input
+                  type="date"
+                  class="form-control w-100"
+                  [(ngModel)]="model.date"
+                />
+              </div>
+              <div class="col-6">
+                <label for="" class="lbl">Select Time</label>
+                <input
+                  type="time"
+                  class="form-control w-100"
+                  [(ngModel)]="model.time"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="form-outline">
+            <div >
+          
+              <label for="" class="lbl">Item Description</label>
+              <input
+                type="text"
+                id="textbox"
+                class="form-control w-100"
+                [(ngModel)]="model.item"
+              />
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-6">
+              <div class="form-outline mt-4 mb-4">
+                <label class="form-label" class="lbl"> Image1 </label>
+                <input
+                  type="file"
+                  id="file"
+                  class="form-control"
+                  #fileinput
+                  (change)="getFile($event)"
+                />
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-outline mt-4 mb-4">
+                <label class="form-label" class="lbl"> Image2 </label>
+                <input
+                  type="file"
+                  id="file"
+                  class="form-control"
+                  #fileinput
+                  (change)="getFiles($event)"
+                />
+              </div>
+            </div>
+          </div>
+          <div class="form-outline">
+            <div>
+              <label for="" class="lbl">RecieveDBy</label>
+              <input
+                type="text"
+                id="textbox"
+                class="form-control w-100"
+                [(ngModel)]="model.recievedby"
+              />
+            </div>
+          </div>
+          <label for="" class="lbl">Loged By</label>
+          <input
+            type="text"
+            id="textbox"
+            class="form-control w-100"
+            [(ngModel)]="model.typeofstation"
+          />
+        </div>
+      </div>
+      <div class="card-footer mt-4">
+        <button class="btn btn-success float-end" (click)="onSubmit()">
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-4 mt-5 offset-1">
+    <table class="table text-center table-hover">
+      <thead>
+        <tr>
+          <th>RefCode</th>
+          <th>Register Id</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let list of Rlst">
+          <td>{{ list.refcode }}</td>
+          <td>{{ list.regid }}</td>
+
+          <td>
+            <button class="btn btn-success" (click)="update(list)">
+              <i class="fas fa-edit"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div>

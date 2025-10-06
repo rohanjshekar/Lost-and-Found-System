@@ -1,0 +1,37 @@
+<div class="bg">
+  <nav class="navbar navbar-expand-lg text-light p-3">
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <h3>Lost & Found Web App</h3>
+    </div>
+  </nav>
+</div>
+<div class="row">
+  <div class="col-7">
+    <img src="../../assets/images/subway-doors.gif" alt="">
+  </div>
+  <div class="col-5">
+    <div class="w-75 mx-auto mt-5">
+      <h3 class=" text-center my-4">Login Now</h3>
+      <div class="input-group my-4">
+        <span class="input-group-text"><i class="fa-solid fa-users"></i></span>
+        <select [(ngModel)]="model.UserType" name="usertype" class="form-select text-center" aria-label="Default select example">
+          <option value="" class="form-control text">Select Usertype</option>
+          <option *ngFor="let item of ulist" [value]="item" class="form-control">{{ item }}</option>
+        </select>
+      </div>
+      <div class="input-group my-4">
+        <span class="input-group-text"><i class="fa-solid fa-user"></i></span>
+        <input type="email" class="form-control" [(ngModel)]="model.email"  placeholder="Enter Email" />
+      </div>
+      <div class="input-group my-4">
+        <span class="input-group-text"><i class="fa-solid fa-lock"></i></span>
+        <input type="password" class="form-control" [(ngModel)]="model.password" placeholder="Enter Password"  />
+      </div>
+      <a routerLink="/userreg">New Registration</a>
+      <div class="d-flex gap-3 my-4">
+        <button type="button" class="btn btn-primary" (click)="onSubmit()">Login</button>
+        <button type="button" class="btn btn-secondary " routerLink="/">Back</button>
+      </div>
+    </div>
+  </div>
+</div>

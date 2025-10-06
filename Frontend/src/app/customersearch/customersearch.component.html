@@ -1,0 +1,80 @@
+
+<div class="col-10 mt-5 offset-1">
+    <table class="table text-center table-hover">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Item</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Contact</th>
+                <th>Current Location</th>
+                <th>Reference Code</th>
+                <th>Screenshot</th>
+                <th>Upload Document</th>
+            </tr>
+        </thead>
+        <tbody (click)="Customerclick()">
+            <tr *ngFor="let list of Rlst" style="color:black">
+                <td>
+                    <img src="{{list.image1}}" alt="" height="50px" width="100px">
+                </td>
+                <td>{{list.item}}</td>
+                <td>{{list.date}}</td>
+                <td>{{list.type}}</td>
+                <td>{{list.name}}</td>
+                <td [ngStyle]="{'color': list.status === 'Lost' ? 'yellow' : (list.status === 'recievedpe' ? 'red' : 'inherit')}">
+                    <u>{{list.cname}}</u>
+                </td>
+                <td>{{list.refcode}}</td>
+                <td>
+                    <button class="btn btn-info" (click)="captureScreenshot()"> Screenshot</button>
+                </td>
+                <td>
+                    <button class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#myModal">Upload Document</button>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    <div *ngIf="isclick">
+        <p>Contact Details :</p>
+        <p>Name :</p>
+        <p>Date :</p>
+        <p>QID/PassportNo. :</p>
+        <p>Signature :</p>
+    </div>
+</div>
+
+<!-- The Modal -->
+<div class="modal" id="myModal" *ngFor="let list of Rlst">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <!-- Modal Header -->
+            <div class="modal-header">
+                <h4 class="modal-title">Upload document</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <!-- Modal body -->
+            <div class="modal-body">
+                <div class="col-12 offset-1">
+                    <div class="">
+                        <div class="card-body mt-2">
+                            <div class="">
+                                <div class="col-6">
+                                    <label for="" class="lbl">Upload Document</label>
+                                    <input type="file" id="file" class="form-control" (change)="getFile($event)" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal footer -->
+            <div class="modal-footer">
+                <button class="btn btn-success float-end" (click)="Upload(list)">Upload</button>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>

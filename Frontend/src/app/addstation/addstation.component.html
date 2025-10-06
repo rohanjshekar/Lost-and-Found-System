@@ -1,0 +1,98 @@
+<div class="container">
+    <div class="row ">
+        <div class="col-5 ">
+          <div class="card shadow mt-5">
+              <h5 class="text-center my-3">Add Station</h5>
+            <div class="card-body">
+              <div class="form-label my-2">
+                <select
+                  [(ngModel)]="currentstation"
+                  name="select Station"
+                  class="form-select text-center my-3"
+                  aria-label="Default select example"
+                >
+                  <option value="null" hidden>Select Line</option>
+                  <option
+                    *ngFor="let item of ulist"
+                    [value]="item.mid"
+                    class="form-control"
+                  >
+                    {{ item.line }}
+                  </option>
+                </select>
+              </div>
+              <div class="input-group my-3">
+                <span class="input-group-text">Enter Name</span>
+                <input
+                  type="text"
+                  class="form-control"
+                  [(ngModel)]="model.name"
+                />
+              </div>
+              <div class="input-group my-3">
+                <span class="input-group-text">Enter Station Code</span>
+                <input
+                  type="text"
+                  class="form-control "
+                  [(ngModel)]="model.code"
+                />
+              </div>
+              <button class="btn btn-primary mb-3 float-end" (click)="onSubmit()">
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      
+        <div class="col-7 ">
+          <div class="card shadow mt-5 p-3">
+              <h5 class="text-center my-2">Added Station</h5>
+          <div class="form-label my-3">
+            <select
+              [(ngModel)]="currentline"
+              name="select Station"
+              class="form-select text-center"
+              aria-label="Default select example"
+              (change)="onload()"
+            >
+              <option value="null" hidden>Select Line</option>
+              <option
+                *ngFor="let line of ulist"
+                [value]="line.mid"
+                class="form-control"
+              >
+                {{ line.line }}
+              </option>
+            </select>
+          </div>
+          <table class="table text-center table-hover">
+            <thead>
+              <tr>
+                <th>Line</th>
+                <th>Station</th>
+                <th>Code</th>
+                <th colspan="2">Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let lst of dplist">
+                <td>{{ lst.line }}</td>
+                <td>{{ lst.name }}</td>
+                <td>{{ lst.code }}</td>
+                <td>
+                  <button class="btn btn-danger" (click)="Update(lst)">
+                    <i class="fas fa-edit"></i>
+                  </button>
+                </td>
+                <td>
+                  <button class="btn btn-danger" (click)="Delete(lst)">
+                    <i class="fa fa-trash" aria-hidden="true"></i>
+                  </button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      
+</div>

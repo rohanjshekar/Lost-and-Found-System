@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="card shadow mt-5">
+    <h5 class="text-center my-3">Add Property Team</h5>
+    <div class="card-body">
+      <div class="input-group mb-3">
+        <span class="input-group-text">Enter Name</span>
+        <input type="text" class="form-control" [(ngModel)]="model.name" />
+      </div>
+      <div class="input-group mb-3">
+        <span class="input-group-text">Enter Employee ID</span>
+        <input
+          type="text"
+          class="form-control"
+          [(ngModel)]="model.tid"
+          [disabled]="team"
+        />
+      </div>
+      <div class="input-group mb-3">
+        <span class="input-group-text">Enter Email</span>
+        <input type="text" class="form-control" [(ngModel)]="model.email"  [disabled]="team" />
+      </div>
+      <div class="input-group mb-3">
+        <span class="input-group-text">Enter Mobile</span>
+        <input type="text" class="form-control" [(ngModel)]="model.mobile" />
+      </div>
+      <div class="input-group mb-3">
+        <span class="input-group-text">Enter Address</span>
+        <input type="text" class="form-control" [(ngModel)]="model.address" />
+      </div>
+      <button class="btn btn-primary" (click)="onSubmit()">Submit</button>
+    </div>
+  </div>
+  
+  <div class="card shadow mt-5">
+    <h5 class="text-center my-3">Added Team</h5>
+  
+    <table class="table text-center table-hover">
+      <thead>
+        <tr>
+          <th>User ID</th>
+          <th>Email</th>
+          <th>Password</th>
+          <th>Name</th>
+          <th>Mobile</th>
+          <th>Address</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let lst of Tlst">
+          <td>{{ lst.tid }}</td>
+          <td>{{ lst.email }}</td>
+          <td>{{ lst.password }}</td>
+          <td>{{ lst.name }}</td>
+          <td>{{ lst.mobile }}</td>
+          <td>{{ lst.address }}</td>
+          <td>
+            <button class="btn btn-danger" (click)="Update(lst)">
+              <i class="fas fa-edit"></i>
+            </button>
+          </td>
+          <td>
+            <button class="btn btn-danger" (click)="Delete(lst)">
+              <i class="fa fa-trash" aria-hidden="true"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  
+</div>

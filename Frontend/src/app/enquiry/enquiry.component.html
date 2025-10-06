@@ -1,0 +1,561 @@
+<div class="img1">
+  <div class="row">
+    <div class="col-sm-4 mt-5">
+      <img
+        src="../../assets/images/search.jpg"
+        alt=""
+        height="500px"
+        width="100%"
+      />
+    </div>
+
+    <div class="col-5 offset-1">
+      <div class=" mt-5">
+        <div class="card-header">
+          <h4 class="offset-5">Search</h4>
+        </div>
+        <div class="card-body mt-2">
+          <label for="" class="lbl">Reference Code</label>
+          <input
+            type="text"
+            class="form-control "
+            [(ngModel)]="model.refcode"
+          />
+        </div>
+
+        <div class="form-outline mt-4">
+          <div class="dropdown down">
+            <ul class="dropdown-list">
+              <li>
+                Perishable
+
+                <ul class="inner-dropdown-list">
+                  <li>
+                    <select
+                      class="form-select"
+                      aria-label="Default select example"
+                      (change)="parishabaleselect($event)"
+                    >
+                      <option
+                        *ngFor="let pr of parishabale"
+                        value="{{ pr.id }}"
+                      >
+                        {{ pr.name }}
+                      </option>
+                    </select>
+                  </li>
+                </ul>
+              </li>
+
+              <li
+                data-value="level-1-option-2"
+                (mouseenter)="
+                  showNonPerishableMessage = true; showPerishableMessage = false
+                "
+              >
+                Non Perishable
+
+                <ul class="inner-dropdown-list">
+                  <li data-value="level-1-option-2">
+                    Valuable Items
+                    <ul class="inner-dropdown-list">
+                      <li data-value="level-1-option-2">
+                        Jewellery And Gems
+                        <ul class="inner-dropdown-list">
+                          <li data-value="level-1-option-2">
+                            Rings
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Bracellet
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Bangles
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Earrings
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Chains
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Others
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Passport
+                        <ul class="inner-dropdown-list">
+                          <li data-value="level-1-option-2">
+                            Country
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="country"
+                                  (change)="passportselect($event)"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Country Name"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Name
+
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="name"
+                                  (change)="passportselect($event)"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Name"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            PassPort No.
+
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="passportno"
+                                  (change)="passportselect($event)"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="PassPort No."
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                      <li
+                        data-value="level-1-option-2"
+                        (mouseenter)="
+                          showPerishableMessage = false;
+                          showNonPerishableMessage = false;
+                          showNonsmartcardleMessage = true
+                        "
+                      >
+                        Smart Card
+                        <ul class="inner-dropdown-list">
+                          <li data-value="level-1-option-2">
+                            QID
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Creadit/Debit Card
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Metro Card
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Health Card
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Others
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Comment"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+
+                      <li data-value="level-1-option-2">
+                        Cash
+                        <ul class="inner-dropdown-list">
+                          <li data-value="level-1-option-2">
+                            Currency
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Amount in Domination
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="selectitems"
+                                  [ngModelOptions]="{ standalone: true }"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Laptop/Mobile
+
+                        <ul class="inner-dropdown-list">
+                          <li data-value="level-1-option-2">
+                            Color
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="color"
+                                  (change)="laptopselect($event)"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Color"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            Brand
+
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="brand"
+                                  (change)="laptopselect($event)"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="Brand"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                          <li data-value="level-1-option-2">
+                            other
+
+                            <ul class="inner-dropdown-list">
+                              <li>
+                                <input
+                                  type="text"
+                                  id="textbox"
+                                  class="form-control w-100"
+                                  [(ngModel)]="other"
+                                  (change)="laptopselect($event)"
+                                  [ngModelOptions]="{ standalone: true }"
+                                  placeholder="other"
+                                />
+                              </li>
+                            </ul>
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Others
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+
+                  <li data-value="level-1-option-2">
+                    Non Valuable Items
+                    <ul class="inner-dropdown-list">
+                      <li data-value="level-1-option-2">
+                        Beauty and personal care items
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Bag
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Wallet
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Books and Documents
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Hat/Spectacles
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                      <li data-value="level-1-option-2">
+                        Others
+                        <ul class="inner-dropdown-list">
+                          <li>
+                            <input
+                              type="text"
+                              id="textbox"
+                              class="form-control w-100"
+                              [(ngModel)]="selectitems"
+                              [ngModelOptions]="{ standalone: true }"
+                              placeholder="Comment"
+                            />
+                          </li>
+                        </ul>
+                      </li>
+                    </ul>
+                  </li>
+                </ul>
+              </li>
+            </ul>
+
+            <label>Item Description</label>
+            <input
+              type="text"
+              id="textbox"
+              class="form-control mb-3"
+              [(ngModel)]="selectitems"
+            />
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <label for="" class="lbl">Select Date</label>
+            <input
+              type="date"
+              class="form-control w-100"
+              [(ngModel)]="model.date"
+            />
+          </div>
+        </div>
+      </div>
+      <div class="card-footer mt-4">
+        <button class="btn btn-success float-end" (click)="onSubmit()">
+          Search
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const dropdowns = document.getElementsByClassName("dropdown");
+
+    for (let i = 0; i < dropdowns.length; i++) {
+      const dropdown = dropdowns[i];
+      const label = dropdown.querySelector(".dropdown-label");
+      const list = dropdown.querySelector(".dropdown-list");
+
+      dropdown.addEventListener("click", function (event) {
+        if (event.target.tagName === "LI") {
+          const selectedOption = event.target.dataset.value;
+          label.textContent = selectedOption;
+          showMultipleSelects(dropdown);
+        }
+      });
+    }
+
+    function showMultipleSelects(dropdown) {
+      const innerSelects = dropdown.querySelectorAll(".inner-select");
+      innerSelects.forEach((select) => {
+        select.style.display = "block";
+      });
+    }
+  </script>
+</div>
+
+
+<router-outlet></router-outlet>

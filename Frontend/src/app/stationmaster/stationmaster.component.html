@@ -1,0 +1,97 @@
+<div class="container">
+    <div class="card shadow mt-5">
+        <h5 class="text-center my-3">Add Station Master</h5>
+      <div class="card-body">
+        <div class="form-label">
+          <select
+            [(ngModel)]="currentstation"
+            name="select Station"
+            class="form-select text-center mb-3"
+            aria-label="Default select example"
+          >
+            <option [value]="null" class="form-control" hidden>
+              Select Station
+            </option>
+            <option
+              *ngFor="let item of ulist"
+              [value]="item.sid"
+              class="form-control"
+            >
+              {{ item.name }}
+            </option>
+          </select>
+        </div>
+        <div class="input-group my-3">
+          <span class="input-group-text">Enter Name</span>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="model.master"
+          />
+        </div>
+        <div class="input-group my-3">
+          <span class="input-group-text">Enter Empoloyee ID</span>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="model.msid"
+            [disabled]="master"
+          />
+        </div>
+        <div class="input-group my-3">
+          <span class="input-group-text">Enter Email</span>
+          <input
+            type="email"
+            class="form-control"
+            [(ngModel)]="model.email"
+            [disabled]="master"
+          />
+        </div>
+        <div class="input-group my-3">
+          <span class="input-group-text">Enter Type of Master</span>
+          <input
+            type="text"
+            class="form-control"
+            [(ngModel)]="model.typeofstation"
+          />
+        </div>
+        <button class="btn btn-primary my-3" (click)="onSubmit()">Submit</button>
+      </div>
+    </div>
+    <div class="card shadow mt-5">
+        <h5 class="text-center my-3">Added Station Master</h5>
+      <table class="table text-center table-hover">
+        <thead>
+          <tr>
+            <th>User ID</th>
+            <th>Email</th>
+            <th>Password</th>
+            <th>Station Master Name</th>
+            <th>Type of Master</th>
+            <th>Station</th>
+            <th colspan="2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let lst of nlst">
+            <td>{{ lst.msid }}</td>
+            <td>{{ lst.email }}</td>
+            <td>{{ lst.password }}</td>
+            <td>{{ lst.master }}</td>
+            <td>{{ lst.typeofstation }}</td>
+            <td>{{ lst.name }}</td>
+            <td>
+              <button class="btn btn-danger" (click)="Update(lst)">
+                <i class="fas fa-edit"></i>
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-danger" (click)="Delete(lst)">
+                <i class="fa fa-trash" aria-hidden="true"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>

@@ -1,0 +1,48 @@
+<div class="container ">
+    <div class="col-12 mt-4">
+        <div class="header py-2">
+          <div class="card-header text-center">
+            <h4>
+             Founded Items
+            </h4>
+          </div>
+        </div>
+       </div>
+</div>
+<div class="col-10 mt-5 offset-1">
+    <table class="table text-center table-hover">
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Item</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Contact</th>
+                <th>Current Location</th>
+                <th>Reference Code</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let list of Rlst" style="color:black">
+               <td>
+                <img src="{{list.image1}}" alt="" height="50px" width="100px">
+               </td>
+               <td>{{list.item}}</td>
+               <td>{{list.date}}</td>
+               <td>{{list.type}}</td>
+               <td>{{list.name}}</td>
+               <td [ngStyle]="{'color': 
+        list.status === 'recieved' ? 'blue' :
+        list.status === 'recievedpe' ? 'red' :
+        list.status === 'Lost' ? 'yellow' :
+        list.status === 'recievedcs' ? 'green' : 'inherit'
+      }">
+        <u>{{list.cname}}</u>
+      </td>
+
+               <td>{{list.refcode}}</td>
+               
+            </tr>
+        </tbody>
+    </table>
+</div>

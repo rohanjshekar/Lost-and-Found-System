@@ -1,0 +1,26 @@
+a {
+    text-decoration: none;
+}
+
+.form-right i {
+    font-size: 100px;
+}
+
+.top{
+    margin-top: 70px;
+}
+#lbl{
+    font-size: 22px!important;
+    font-weight: bold;
+}
+
+.lbl{
+    font-size: 20px;
+}
+
+.reg{
+    font-size: 24px;
+    color: #741717;
+    font-weight: bold;
+}
+

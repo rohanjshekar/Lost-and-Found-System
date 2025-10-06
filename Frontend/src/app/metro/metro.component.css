@@ -1,0 +1,26 @@
+.gold{
+    background-color: rgb(45, 43, 40);
+    color: white;
+}
+
+/* .img1{
+    background-image: url("../../assets/images/white.avif");
+   
+    min-height: 100vh;
+    background-position: cover;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+} */
+.reg{
+    font-size: 24px;
+    color:#044341;
+    font-weight: bold;
+}
+.metro{
+    color:rgb(29, 191, 7)
+}
+
+.border1{
+    border: 5px rgb(255, 255, 255) solid;
+}

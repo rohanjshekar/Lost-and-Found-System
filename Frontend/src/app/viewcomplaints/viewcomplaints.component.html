@@ -1,0 +1,22 @@
+<div class="container mt-5">
+    <h3 class="text-center my-4">View Complaints</h3>
+    <div class="row">
+      <div class="col-md-4 mb-4" *ngFor="let complaint of complaints">
+        <div class="card shadow">
+          <img class="card-img-top" [src]="complaint.image" alt="Complaint Image">
+          <div class="card-body">
+            <p class="card-text">Description: {{ complaint.description }}</p>
+            <p class="card-text"><small class="text-muted">Date: {{ complaint.date }}</small></p>
+            <p class="card-text"><small class="text-muted">Station: {{ complaint.station }}</small></p>
+            
+            <p class="card-text fw-bold"><small [ngClass]="{'text-danger': complaint.status === 'Pending', 'text-success': complaint.status !== 'Pending'}">Status: {{ complaint.status }}</small></p>
+
+            <ng-container *ngIf="complaint.status == 'Pending'">
+                <button class="btn btn-primary" (click)="updateComplaint(complaint)">Update</button>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  

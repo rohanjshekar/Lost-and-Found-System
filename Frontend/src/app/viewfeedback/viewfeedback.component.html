@@ -1,0 +1,20 @@
+<div class="container">
+    <div class="card-container mt-5">
+      <div class="card mb-3" *ngFor="let list of flist">
+        <div class="p-1 bg text-light text-center d-flex gap-2 justify-content-between">
+          <h6>{{list.email}}</h6>
+          <div class="star-rating">
+            <span *ngFor="let i of [1, 2, 3, 4, 5]" class="star" [ngClass]="{'filled': list.rating >= i}">
+              <i class="fas fa-star"></i>
+            </span>
+            <span class="rating-value">{{ list.rating | number }}</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <p><strong>Feedback:</strong>{{list.feedback }}</p>
+        </div>
+      </div>
+  </div>
+    
+  </div>
+  

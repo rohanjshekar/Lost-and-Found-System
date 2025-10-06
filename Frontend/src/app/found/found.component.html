@@ -1,0 +1,47 @@
+<div class="row">
+  <div class="col-5">
+    <div class="top py-5">
+      <div class="card-body offset-3 my-5">
+        <a routerLink="/dashboard/status" *ngIf="path == 'dashboard'"
+          ><button class="btn reg text-center mt-2">Station Master</button>
+          <img
+            src="../../assets/images/arrow.png"
+            alt=""
+            height="30px"
+            width="50px"
+            class="mt-3"
+        /></a>
+        <br />
+        <a [routerLink]="['/',path,'customerstatus']">
+          <button class="btn reg text-center mt-5">Customer</button>
+          <img
+            src="../../assets/images/arrow.png"
+            alt=""
+            height="30px"
+            width="50px"
+            class="mt-5" /></a
+        ><br />
+        <a routerLink="/team/property" *ngIf="path == 'team'">
+          <button class="btn btn reg text-center mt-5">
+            Lost Property Team
+          </button>
+          <img
+            src="../../assets/images/arrow.png"
+            alt=""
+            height="30px"
+            width="50px"
+            class="mt-5"
+        /></a>
+      </div>
+    </div>
+  </div>
+  <div class="col-sm-6 mt-5">
+    <img
+      src="../../assets/images/QAS.jpeg"
+      class="rounded-circle"
+      alt=""
+      height="500px"
+      width="100%"
+    />
+  </div>
+</div>

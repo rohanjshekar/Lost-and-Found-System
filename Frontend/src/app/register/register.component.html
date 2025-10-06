@@ -1,0 +1,35 @@
+
+
+<div class="img1">
+  <div class="row">
+    <div class="col-4 mt-5 offset-1">
+      <div class="top py-4">
+        <div class="card-body lbl my-5">
+          <div class="row">
+            <ng-container *ngFor="let lst of mlst">
+              <div class="col-sm-5 ms-5 mt-5">
+                <div class="row">
+                  <div class="col-12">
+                    <div class="d-flex align-items-center">
+                      <ng-container *ngIf="lst==='Metro'">
+                        <img src="../../assets/images/logom1.png" alt="" width="150px" height="100px" />
+                      </ng-container>
+                      <a (click)="goto(lst)" class="ms-3" [ngStyle]="{'color': lst.type === 'METRO' ? '#9F2B68' : (lst.type === 'TRAM' ? 'blue' : 'inherit')}">
+                        <button class="btn reg lbl text-center">{{ lst }}</button>  
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-sm-6 mt-5">
+      <img src="../../assets/images/QAS.jpeg" alt="" height="500px" width="100%" />
+    </div>
+  </div>
+</div>
+
+

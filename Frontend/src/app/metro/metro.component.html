@@ -1,0 +1,46 @@
+<div class="img1">
+  <div class="card-header metro">
+    <div class="col-12">
+      <h4 class="text-center py-3">
+        <marquee scrollamount="20" behavior="scroll" direction="right" loop
+          >Experience the modern and efficient transportation system of Namma
+          Metro</marquee
+        >
+      </h4>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-6 ms-2">
+      <div class="top py-4">
+        <div class="card-body lbl offset-1 my-2">
+          <div class="row" *ngFor="let lst of img">
+            <div class="col-sm-4 mt-3">
+              <img
+                src="{{ lst.image }}"
+                alt=""
+                width="200px"
+                height="150px"
+                class="border1 shadow"
+              />
+            </div>
+
+            <div class="col-sm-7 mt-5 d-block">
+              <a (click)="Goto(lst.mid)"
+                ><button class="btn reg lbl text-center mt-3 offset-2">
+                  {{ lst.line }}
+                </button>
+                <img
+                  src="../../assets/images/arrow.png"
+                  alt=""
+                  height="30px"
+                  width="50px"
+                  class="mt-3"
+              /></a>
+              <br />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

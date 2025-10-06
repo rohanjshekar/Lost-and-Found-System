@@ -1,0 +1,115 @@
+
+
+
+    <div class="text-center my-4">
+      <h4>
+        Update Status
+      </h4>
+    </div>
+  <table class="table text-center mt-3">
+    <thead>
+      <tr>
+        <th>Image</th>
+        <th>Item</th>
+        <th>Date</th>
+        <th>Location</th>
+        <th>Contact</th>
+        <th >Current Location</th>
+        <th>Reference Code</th>
+        <th colspan="2">Received</th>
+        
+       
+      </tr>
+    </thead>
+    <tbody >
+      <tr *ngFor="let list of Rlst; let i = index" (click)="selectRow(i)" >
+        <td>
+          <img src="{{list.image1}}" alt="" height="100px" width="100px">
+        </td>
+        <td>{{list.item}}</td>
+        <td>{{list.date}}</td>
+        <td>{{list.type}}</td>
+        <td>{{list.name}}</td>
+        <td [ngStyle]="{'color': 
+        list.status === 'recieved' ? 'blue' :
+        list.status === 'recievedpe' ? 'red' :
+        list.status === 'Lost' ? 'orange' :
+        list.status === 'recievedcs' ? 'green' : 'inherit'
+      }">
+        <u>{{list.cname}}</u>
+      </td>
+        <td>{{list.refcode}}</td>
+        <td >
+          <div  *ngIf="list.status !== 'recievedcs'">
+            <input type="checkbox" [checked]="selectedRowIndex === i" (click)="stopPropagation($event); toggleCheckbox(i, 'centralStorage')"> Yes
+          </div>
+         
+        </td>
+          <td>
+           <div *ngIf="list.status !== 'recievedcs'">
+            <input type="checkbox" [checked]="selectedRowIndex === i" (click)="stopPropagation($event); toggleCheckbox(i, 'pending')"> No
+           </div>
+        </td>
+      </tr>
+    </tbody>
+    
+    
+   
+  </table>
+  <button class="btn btn-success float-end"  data-bs-toggle="modal" [attr.data-bs-target]="'#myModal'">Submit</button>
+
+
+<!-- The Modal -->
+<div class="modal" *ngFor="let lst of Rlst; let i = index" [id]="'myModal'">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <!-- Modal Header -->
+      <div class="modal-header">
+        <h4 class="modal-title">{{lst.name}}</h4>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Modal body -->
+      <div class="modal-body">
+        <div class="col-10 offset-1">
+          <div class="">
+            
+              <div class="card-body">
+               
+          <div class="form-outline lbl">
+              <label class="form-label">Staff Id</label>
+              <input type="text" id="num" class="form-control" [(ngModel)]="staffid" >
+          </div>
+          <div class="form-outline lbl">
+              <label class="form-label">Staff Name</label>
+              <input type="text" id="num" class="form-control" [(ngModel)]="staffname" >
+          </div>
+          <div class="form-outline lbl">
+              <label class="form-label">No of items Received</label>
+              <input type="text" id="num" class="form-control" [(ngModel)]="count">
+          </div>
+         
+      </div>
+     
+      </div>
+     
+      </div>
+      </div>
+
+      <!-- Modal footer -->
+      
+       
+     
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success" data-bs-dismiss="modal" (click)="Update(lst,model)">Received</button>
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+

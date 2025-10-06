@@ -1,0 +1,58 @@
+<div class="row">
+  <div class="col-5 offset-1">
+    <div class="card mt-5 shadow">
+      <h5 class="text-center my-3">Add Line</h5>
+      <div class="card-body">
+        <div class="input-group">
+          <span class="input-group-text">Enter Line</span>
+          <input type="text" class="form-control" [(ngModel)]="model.line" />
+        </div>
+        <div class="form-outline mt-4 mb-4 lbl">
+          <input
+            type="file"
+            id="file"
+            class="form-control"
+            #fileinput
+            (change)="getFile($event)"
+          />
+        </div>
+        <button class="btn btn-primary float-end" (click)="onSubmit()">
+          Submit
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-4 offset-1 mt-5">
+    <div class="card shadow">
+      <h5 class="text-center my-3">Added Lines</h5>
+      <table class="table text-center table-hover">
+        <thead>
+          <tr>
+            <th>Lines</th>
+            <th>Image</th>
+            <th colspan="2">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let lst of nlst">
+            <td>{{ lst.line }}</td>
+            <td>
+              <img src="{{ lst.image }}" alt="" height="60px" width="100px" />
+            </td>
+            <td>
+              <button class="btn btn-danger" (click)="Update(lst)">
+                <i class="fas fa-edit"></i>
+              </button>
+            </td>
+            <td>
+              <button class="btn btn-danger" (click)="Delete(lst)">
+                <i class="fa fa-trash" aria-hidden="true"></i>
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

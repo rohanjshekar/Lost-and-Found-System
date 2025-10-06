@@ -1,0 +1,19 @@
+<div class="ms-auto w-25 my-4 input-group mx-5">
+  <span class="input-group-text" id="basic-addon1">
+    <i class="fas fa-search"></i
+  ></span>
+  <input
+    type="text"
+    class="form-control"
+    [(ngModel)]="term"
+    placeholder="Search Station"
+  />
+</div>
+
+<div class="container card p-2 my-5">
+  <h5 class="text-center">Choose Station</h5>
+  <hr>
+  <div *ngFor="let lst of plst | ngxSearchPipe : term">
+    <a (click)="Goto(lst.sid)" class="btn btn-outline-primary">{{ lst.name }}</a>
+  </div>
+</div>
